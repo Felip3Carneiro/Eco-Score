@@ -1,11 +1,11 @@
 """
 TO-DO:
-1. Arranjar o .cs para parar de ficar feio[ ]
-2. Adicionar a função de editar as anotações[ ]
+1. Arranjar o .cs para parar de ficar feio[x]
+2. Adicionar a função de editar as anotações[x]
 3. Adicionar área do quiz:
-    I-Adicionar mecanismo do horário do quiz[ ]
-    II-Adicionar página do quiz[ ]
-    III-Adiconar parte do html do index para suportar esse quiz[ ]
+    I-Adicionar mecanismo do horário do quiz[x]
+    II-Adicionar página do quiz[x]
+    III-Adiconar parte do html do index para suportar esse quiz[x]
 """
 
 # Importações

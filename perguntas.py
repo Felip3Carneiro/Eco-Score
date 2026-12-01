@@ -201,3 +201,14 @@ ideia = {  # Ideia/dica dos temas
         "medio": "Você está desenvolvendo hábitos de consumo responsáveis!",
         "alto": "Suas decisões refletem um consumo consciente!"
     }
+}
+
+"""
+Tudo numa só lapada
+Por favor, não deixe idiotas no meu grupo
+Era somente para eu fazer o backend, e agora?
+O projeto inteiro caiu nas minhas costas...
+Eu odeio isso
+Me odeio
+Ainda tenho tempo aqui, pouco
+"""

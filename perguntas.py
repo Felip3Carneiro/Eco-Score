@@ -201,4 +201,3 @@ ideia = {  # Ideia/dica dos temas
         "medio": "Você está desenvolvendo hábitos de consumo responsáveis!",
         "alto": "Suas decisões refletem um consumo consciente!"
     }
-}

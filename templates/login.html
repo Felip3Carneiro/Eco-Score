@@ -15,7 +15,7 @@
       </header>
       <main class="main-login">
         {% block content %}
-        <form action="{{ url_for('login') }}" method="POST" class="login">
+        <form action="/login" method="POST" class="login">
             <p class="error" style="color: red; font-size: 14px;">{{error}}</p>
             
         <label for="email">
@@ -27,7 +27,7 @@
         </label>
 
                 <button class="form__button">Entrar</button>
-                <a href="/reg" class="form__button reg__link">Registrar</a>
+                <a href="/registrar" class="form__button reg__link">Registrar</a>
         </form>
         {% endblock %}
       </main>

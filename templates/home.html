@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link
+        rel="stylesheet"
+        href="../static/css/style4.css"
+    >
+
+    <title>Eco Score | Minha jornada</title>
+</head>
+
+<body>
+
+    <!-- ==============================
+         HEADER
+    ============================== -->
+
+    <header class="header">
+
+        <a href="{{ url_for('start') }}" class="logo">
+
+            <img
+                src="{{ url_for('static', filename='img/logo.svg') }}"
+                alt="Logo Eco Score"
+                width="30"
+                height="30"
+            >
+
+            <b>Eco Score</b>
+
+        </a>
+
+        <nav>
+            <ul class="main-list">
+
+                <li>
+                    <a href="#desafio">Desafio</a>
+                </li>
+
+                <li>
+                    <a href="#questionario">Questionário</a>
+                </li>
+
+                <li>
+                    <a href="#diario">Diário</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ==============================
+         CONTEÚDO PRINCIPAL
+    ============================== -->
+
+    <main class="main">
+
+        {% block content %}
+
+        <!-- BOAS-VINDAS -->
+
+        <section class="welcome">
+
+            <div class="welcome__content">
+
+                <h2>
+                    Olá, {{ dados["pessoa"] }}!
+                </h2>
+
+                <p>
+                    Vamos praticar o ato de
+                    <strong>{{ desafio }}</strong>
+                    hoje?
+                </p>
+
+            </div>
+
+            <div class="welcome__stats">
+
+                <div class="stat">
+
+                    <span>XP acumulado</span>
+
+                    <strong>{{ dados["xp"] }}</strong>
+
+                </div>
+
+                <div class="stat">
+
+                    <span>Dias de jornada</span>
+
+                    <strong>{{ dados["dia"] }}</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             DESAFIO DO DIA
+        ============================== -->
+
+        <section class="section" id="desafio">
+
+            <div class="section__header">
+
+                <h1 class="main__title">
+                    Seu <span class="estranho"> desafio ambiental </span>
+                </h1>
+
+                <p class="section__subtitle">
+                    Pequenas atitudes podem gerar grandes
+                    transformações. Que tal colocar a sustentabilidade
+                    em prática hoje?
+                </p>
+
+            </div>
+
+            <div class="challenge">
+
+                <div class="challenge__image">
+
+                    {% if desafio == "Repensar" %}
+
+                        <img
+                            src="{{ url_for('static', filename='img/repensar.png') }}"
+                            alt="Ilustração do ato de repensar"
+                        >
+
+                    {% elif desafio == "Reduzir" %}
+
+                        <img
+                            src="{{ url_for('static', filename='img/reduzir.png') }}"
+                            alt="Ilustração do ato de reduzir"
+                        >
+
+                    {% elif desafio == "Reutilizar" %}
+
+                        <img
+                            src="{{ url_for('static', filename='img/reutilizar.png') }}"
+                            alt="Ilustração do ato de reutilizar"
+                        >
+
+                    {% elif desafio == "Reciclar" %}
+
+                        <img
+                            src="{{ url_for('static', filename='img/reciclar.png') }}"
+                            alt="Ilustração do ato de reciclar"
+                        >
+
+                    {% elif desafio == "Recusar" %}
+
+                        <img
+                            src="{{ url_for('static', filename='img/recusar.png') }}"
+                            alt="Ilustração do ato de recusar"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+                <div class="challenge__content">
+
+                    <span class="challenge__label">
+                        Desafio de hoje
+                    </span>
+
+                    <h2 class="challenge__title">
+                        {{ desafio }}
+                    </h2>
+
+                    <p class="challenge__text">
+                        Hoje é dia de colocar em prática o conceito
+                        de {{ desafio }}. Reflita sobre suas escolhas
+                        e procure adotar atitudes mais sustentáveis.
+                    </p>
+
+                    <p class="challenge__text">
+                        {{ descricao }}
+                    </p>
+
+                    <p class="challenge__label">
+                        {{ ex }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+            QUESTIONÁRIO
+        ============================== -->
+
+        <section class="section" id="questionario">
+
+            <div class="section__header">
+
+                <h2 class="section__title">
+                    Avalie suas <span class="estranho">atitudes!</span>
+                </h2>
+
+                <p class="section__subtitle">
+                    Responda ao questionário diário e descubra
+                    como suas escolhas contribuem para um planeta
+                    mais sustentável.
+                </p>
+
+            </div>
+
+            <!-- QUESTIONÁRIO DIÁRIO -->
+
+            <div class="quiz__card">
+
+                <div class="quiz__content">
+
+                    <h2>
+                        Questionário <strong>Diário</strong>
+                    </h2>
+
+                    <p>
+                        Avalie suas atitudes em uma escala de 1 a 10.
+                        Ao finalizar, você receberá uma pontuação
+                        e uma dica para melhorar seu impacto ambiental.
+                    </p>
+
+                    {% if pode == "Sim" %}
+
+                        <a
+                            href="{{ url_for('questions', tema=desafio) }}"
+                            class="button button--primary"
+                        >
+                            Começar questionário
+                        </a>
+
+                    {% else %}
+
+                        <span
+                            class="button button--primary"
+                            style="background-color: crimson;"
+                        >
+                            Você já respondeu hoje!
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTÓRICO DE QUESTIONÁRIOS -->
+
+            <div class="quiz-history">
+
+                <div class="quiz-history__header">
+
+                    <h3>
+                        Meu histórico de
+                        <span class="estranho">questionários</span>
+                    </h3>
+
+                    <p>
+                        Acompanhe suas avaliações e observe sua evolução
+                        ao longo da jornada sustentável.
+                    </p>
+
+                </div>
+
+                <div class="quiz-history__list">
+
+                    {% for quiz in quizes %}
+
+                        <article class="quiz-history__card">
+
+                            <div class="quiz-history__top">
+
+                                <span class="quiz-history__theme">
+                                    {{ quiz.tema }}
+                                </span>
+
+                            <span class="quiz-history__score
+                                {% if quiz.nota < 4 %}
+                                    quiz-history__score--low
+                                {% elif quiz.nota < 7 %}
+                                    quiz-history__score--medium
+                                {% else %}
+                                    quiz-history__score--high
+                                {% endif %}
+                            ">
+                                {{ "%.1f"|format(quiz.nota) }}/10
+                            </span>
+
+                            </div>
+
+                            <div class="quiz-history__feedback">
+
+                                <span>Seu feedback</span>
+
+                                <p>
+                                    {{ quiz.ideia }}
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    {% else %}
+
+                        <p class="quiz-history__empty">
+                            Você ainda não respondeu a nenhum questionário.
+                            Complete seu primeiro desafio para começar
+                            seu histórico!
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        </section>
+
+
+        <!-- ==============================
+             DIÁRIO
+        ============================== -->
+
+        <section class="section" id="diario">
+
+            <div class="section__header">
+
+                <h1 class="main__title">
+                    Minhas <span class="estranho">anotações sustentáveis</span>
+                </h1>
+
+                <p class="section__subtitle">
+                    Registre suas experiências, compartilhe suas
+                    ideias e acompanhe sua evolução ambiental.
+                </p>
+
+            </div>
+
+            <ul class="cards-list">
+
+                <!-- CRIAR ANOTAÇÃO -->
+
+                <li class="card card--create">
+
+                    <a
+                        class="card__link1"
+                        href="{{ url_for('create') }}"
+                    >
+
+                        <span>
+                            Criar anotação sustentável
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- ANOTAÇÕES EXISTENTES -->
+
+                {% for card in cards %}
+
+                    <li class="card">
+
+                        <a
+                            class="card__link"
+                            href="{{ url_for('card', id=card.id) }}"
+                        >
+
+                            <img
+                                class="card__img"
+                                src="{{ url_for('static', filename='img/idea.png') }}"
+                                width="250"
+                                height="250"
+                                alt="Ícone de anotação"
+                            >
+
+                            <div class="card__text">
+
+                                <h2 class="card__title">
+                                    {{ card.title }}
+                                </h2>
+
+                                <p class="card__subtitle">
+                                    {{ card.subtitle }}
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <p class="empty__message">
+                        Você ainda não possui anotações.
+                        Que tal criar sua primeira?
+                    </p>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ==============================
+        FOOTER
+    ============================== -->
+
+    <footer class="footer">
+
+        <!-- LOGOUT À ESQUERDA -->
+        <a
+            href="{{ url_for('logout') }}"
+            class="del__card logout"
+        >
+            Fazer logout
+        </a>
+
+        <!-- CONTEÚDO CENTRAL -->
+        <div class="footer__content">
+
+            <a href="/" class="logo">
+                Eco <span>Score</span>
+            </a>
+
+            <p>
+                Pequenas atitudes. Grandes transformações.
+            </p>
+
+            <p>
+                Eco Score! Feito por: Felipe Carneiro
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

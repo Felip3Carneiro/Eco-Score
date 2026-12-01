@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+:root {
+    --green-primary: #2e7d32;
+    --green-dark: #1b5e20;
+    --green-light: #e8f5e9;
+    --green-hover: #388e3c;
+
+    --background: #f4f7f4;
+    --surface: #ffffff;
+
+    --text-primary: #26332a;
+    --text-secondary: #68756b;
+
+    --border: #dce5dd;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    background-color: var(--background);
+
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-primary);
+}
+
+/* ==============================
+   CONTAINER PRINCIPAL
+============================== */
+
+.quiz-container {
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+}
+
+/* ==============================
+   CABEÇALHO DO DESAFIO
+============================== */
+
+.challenge {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    padding: 30px;
+    margin-bottom: 30px;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.challenge__image {
+    flex-shrink: 0;
+
+    width: 180px;
+    height: 180px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+    background-color: var(--green-light);
+}
+
+.challenge__image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.challenge__info {
+    flex: 1;
+}
+
+.challenge__info h1 {
+    margin-bottom: 12px;
+
+    color: var(--green-dark);
+
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.challenge__info p {
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   SEÇÃO DE PERGUNTAS
+============================== */
+
+.questions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.question {
+    padding: 25px 28px;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    transition: border-color 0.2s ease;
+}
+
+.question:focus-within {
+    border-color: var(--green-primary);
+}
+
+.question h2 {
+    margin-bottom: 22px;
+
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* ==============================
+   ESCALA DE NOTAS
+============================== */
+
+.scale {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.scale__option {
+    position: relative;
+
+    cursor: pointer;
+}
+
+.scale__option input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+.scale__option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    background-color: #f5f8f5;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+
+.scale__option:hover span {
+    background-color: var(--green-light);
+    border-color: var(--green-primary);
+
+    color: var(--green-dark);
+
+    transform: translateY(-2px);
+}
+
+/* Alternativa selecionada */
+
+.scale__option input:checked + span {
+    background-color: var(--green-primary);
+    border-color: var(--green-primary);
+
+    color: white;
+
+    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.2);
+}
+
+/* Acessibilidade pelo teclado */
+
+.scale__option input:focus-visible + span {
+    outline: 3px solid rgba(46, 125, 50, 0.35);
+    outline-offset: 3px;
+}
+
+/* ==============================
+   BOTÃO DE FINALIZAÇÃO
+============================== */
+
+.submit-button {
+    display: block;
+
+    width: 100%;
+    margin-top: 30px;
+    padding: 17px 25px;
+
+    background-color: var(--green-primary);
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+    background-color: var(--green-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(46, 125, 50, 0.2);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid rgba(46, 125, 50, 0.35);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .challenge {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+
+        padding: 22px;
+    }
+
+    .challenge__image {
+        width: 100%;
+        height: 190px;
+    }
+
+    .challenge__info h1 {
+        font-size: 25px;
+    }
+
+    .challenge__info p {
+        font-size: 15px;
+    }
+
+    .question {
+        padding: 20px 16px;
+    }
+
+    .question h2 {
+        font-size: 16px;
+    }
+
+    .scale {
+        gap: 5px;
+    }
+
+    .scale__option span {
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
+    .submit-button {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .scale {
+        gap: 3px;
+    }
+
+    .scale__option span {
+        font-size: 11px;
+        border-radius: 5px;
+    }
+}

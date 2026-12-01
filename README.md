@@ -10,15 +10,11 @@ Eco Score é uma aplicação web em desenvolvimento que combina registro de háb
 - Diário com cartões associados ao e-mail do usuário.
 - Questionários com temas definidos em `perguntas.py`.
 - Banco SQLite criado automaticamente na pasta `instance`.
-- Visualização administrativa básica: o usuário `admin@admin.com` pode listar todos os cartões.
-
-## Funcionalidades implementadas
 
 ### Conta
 
 - Tela de login na página inicial.
 - Validação de e-mail e senha no servidor.
-- Cadastro de usuários pela rota `/reg`.
 - Registro de nome, e-mail e senha no banco de dados.
 - Impedimento de cadastro com e-mail já existente.
 - Armazenamento do e-mail do usuário autenticado na sessão.
@@ -34,7 +30,6 @@ Eco Score é uma aplicação web em desenvolvimento que combina registro de háb
 - Listagem dos cartões na página principal.
 - Ordenação das entradas pelo identificador.
 - Remoção de entradas pelo identificador.
-- Permissão especial para o administrador `admin@admin.com` visualizar todos os cartões.
 
 ### Pontuação
 
@@ -65,7 +60,6 @@ Eco Score é uma aplicação web em desenvolvimento que combina registro de háb
 - SQLite
 - HTML
 - CSS
-- Jinja
 
 ## Estrutura do projeto
 

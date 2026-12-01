@@ -1,8 +1,20 @@
+"""
+TO-DO:
+1. Arranjar o .cs para parar de ficar feio[ ]
+2. Adicionar a função de editar as anotações[ ]
+3. Adicionar área do quiz:
+    I-Adicionar mecanismo do horário do quiz[ ]
+    II-Adicionar página do quiz[ ]
+    III-Adiconar parte do html do index para suportar esse quiz[ ]
+"""
+
 # Importações
 from flask import Flask, render_template, request, redirect, session
 from flask_sqlalchemy import SQLAlchemy
-from perguntas import perguntas
+from perguntas import perguntas, descricao, ideia, exemplos
 import random
+from datetime import datetime, date, timedelta
+
 app = Flask(__name__)
 
 # Chave secreta para uso de session
@@ -39,6 +51,7 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=False)
     password = db.Column(db.String(100), nullable=False)
     xp = db.Column(db.Integer, nullable=False)
+    ultimo_dia = db.Column(db.Date, nullable=True)
     dias = db.Column(db.Integer, nullable=False)
 
     def __repr__(self):
@@ -59,12 +72,23 @@ class Quiz(db.Model):
         return f'<tema {self.tema}>'
 
 
+# -x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-
 """!!! Não mexer não funções login e reg!!!"""
+
+
+@app.route('/')
+def start():
+    return redirect("/about")
+
+
+@app.route('/about')
+def about():
+    return render_template("about.html")
 
 
 # Aproveite enquando elas funcionam!
 # Iniciando página de conteúdo
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
 
     if request.method == 'POST':
@@ -76,14 +100,14 @@ def login():
         for user in users_db:
             if form_login == user.email and form_password == user.password:
                 session['user_email'] = user.email  # Salva o usuário  e o nome no session | # noqa: E501
-                return redirect('/index')
+                return redirect('/home')
 
         return render_template('login.html', error='Tente novamente, email ou senha incorretos')  # noqa: E501
 
     return render_template('login.html')
 
 
-@app.route('/reg', methods=['GET', 'POST'])
+@app.route('/registrar', methods=['GET', 'POST'])
 def reg():
     if request.method == 'POST':
         email = request.form['email']
@@ -94,31 +118,82 @@ def reg():
             return render_template('registration.html', error="email já existente")  # noqa: E501
 
         # Cria o usuário
-        user = User(email=email, name=name, password=password, xp=0, dias=0)
+        user = User(email=email, name=name, password=password, xp=0, dias=1)  # noqa: E501
         db.session.add(user)
         db.session.commit()
 
-        return redirect('/')
+        return redirect('/login')
 
     return render_template('registration.html')
 
 
+@app.route('/logout')  # Nem tenho que explicar
+def logout():
+    session.clear()  # Apaga tudo do session
+    return redirect('/login')
+
+
 # Iniciando página de conteúdo
 # (Estruturar página para também suportar forms e nível)
-@app.route('/index')
-def index():
+@app.route('/home')
+def home():
+    # Card
     if session.get('user_email') == "admin@admin.com":
         cards = Card.query.order_by(Card.id).all()
     else:
         cards = Card.query.filter_by(user_email=session.get('user_email')).order_by(Card.id).all()  # noqa: E501
 
+    user = User.query.filter_by(email=session.get("user_email")).first()
+
+    # Pega o dia
+    hoje = date.today()
+
+    # Verifica se o usuário já respondeu hoje
+    if user.ultimo_dia is None:
+        user.dias = 1
+        pode = "Sim"
+
+    elif user.ultimo_dia == hoje:
+        pode = "Não"
+
+    elif user.ultimo_dia == hoje - timedelta(days=1):
+        pode = "Sim"
+
+    else:
+        user.dias = 1
+        pode = "Sim"
+
     dados = {
-        "users": User.query.filter_by(email=session.get("user_email")).first(),
-        "pessoa": User.name,
-        "xp": User.xp,
-        "dia": User.dias
+        "email": user.email,
+        "pessoa": user.name,
+        "xp": user.xp,
+        "dia": user.dias
     }
-    return render_template('index.html', cards=cards, dados=dados)
+
+    # Quiz
+    if session.get('user_email') == "admin@admin.com":
+        quizes = Quiz.query.order_by(Quiz.id).all()
+    else:
+        quizes = Quiz.query.filter_by(user_email=session.get('user_email')).order_by(Quiz.id).all()  # noqa: E501
+
+    categorias = list(perguntas.keys())
+    desafio = categorias[datetime.now().weekday()]  # Legal, não é?
+    descricao_des = descricao[desafio]
+    exempl = random.choice(exemplos[desafio])
+
+    imagem = "reduzir"
+
+    return render_template(
+        'home.html',
+        cards=cards,
+        quizes=quizes,
+        dados=dados,
+        desafio=desafio,
+        descricao=descricao_des,
+        ex=exempl,
+        imagem=imagem,
+        pode=pode
+    )  # Assim ficou mais bonito
 
 
 # Iniciando página de cartãos
@@ -141,7 +216,7 @@ def delete_card(id):
     card = Card.query.get(id)
     db.session.delete(card)
     db.session.commit()
-    return redirect('/index')
+    return redirect('/home')
 
 
 # Diario da pessoa
@@ -156,21 +231,31 @@ def diary():
 
         db.session.add(card)
         db.session.commit()
-        return redirect('/index')
+        return redirect('/home')
     else:
         return render_template('create_card.html')
 
 
 # Questionário diário
-@app.route('/questions/<str:tema>', methods=['GET', 'POST'])
+@app.route('/questions/<string:tema>', methods=['GET', 'POST'])
 def questions(tema):
 
     if request.method == 'POST':
         form = request.form  # Pega todos os valores
-        final = [question for question in form.values()]
+        final = [int(valor) for valor in form.values()]
         nota = sum(final) / len(final)  # Média para gerar um resuldado até 10
 
-        quiz = Quiz(tema=tema, nota=nota, ideia=random.choice(perguntas[tema]), user_email=session.get("user_email"))  # Jesus cristo | # noqa: E501
+        nota = round(nota)
+        if nota < 5:
+            nivel = "baixo"
+
+        elif nota >= 5 and nota <= 7:
+            nivel = "medio"
+
+        elif nota > 7:
+            nivel = "alto"
+
+        quiz = Quiz(tema=tema, nota=nota, ideia=ideia[tema][nivel], user_email=session.get("user_email"))  # Jesus cristo | # noqa: E501
         # Lembrar de adicionar cor específica a partir da nota
 
         db.session.add(quiz)  # Adiciona os dados do quiz
@@ -179,11 +264,19 @@ def questions(tema):
         usuario.xp += 10
         usuario.dias += 1
 
+        hoje = date.today()
+        usuario.ultimo_dia = hoje
+
         db.session.commit()
-        return redirect('/index')
+        return redirect('/home')
 
     else:
-        return render_template('questions.html')
+        return render_template(
+            'questions.html',
+            perguntas=perguntas[tema],
+            tema=tema,
+            # descricao=descricao[tema]
+        )
 
 
 if __name__ == "__main__":

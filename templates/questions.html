@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Questionário | Eco Score</title>
+
+    <link rel="stylesheet" href="../static/css/style5.css">
+</head>
+
+<body>
+
+    <main class="quiz-container">
+
+        <!-- Cabeçalho do desafio -->
+        <section class="challenge">
+
+            <div class="challenge__image">
+                <img
+                    src="../static/img/reduzir.png"
+                    alt="Imagem do desafio {{ tema }}"
+                >
+            </div>
+
+            <div class="challenge__info">
+                <h1>{{ tema }}</h1>
+                <p>{{ descricao }}</p>
+            </div>
+
+        </section>
+
+        <!-- Perguntas -->
+        <form action="{{ url_for('questions', tema=tema) }}" method="POST">
+
+            <section class="questions">
+                {% for pergunta in perguntas %}
+
+                    {% set pergunta_index = loop.index0 %}
+
+                    <article class="question">
+                        <h2>
+                            {{ loop.index }}. {{ pergunta }}
+                        </h2>
+
+                        <div class="scale">
+
+                            {% for nota in range(1, 11) %}
+                                <label class="scale__option">
+                                    <input
+                                        type="radio"
+                                        name="resposta_{{ pergunta_index }}"
+                                        value="{{ nota }}"
+                                        required
+                                    >
+
+                                    <span>{{ nota }}</span>
+                                </label>
+                            {% endfor %}
+
+                        </div>
+                    </article>
+
+                {% endfor %}
+            </section>
+
+            <button type="submit" class="submit-button">
+                Finalizar questionário
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,1347 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body::-webkit-scrollbar {
+    width: 12px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #92b3ff;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: rgba(30, 41, 59, 0.4);
+    border-radius: 20px;
+    border: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+
+    background-image: url(../img/bg.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #F8FAFC;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+img {
+    object-fit: contain;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.estranho {
+    color: #32e03b;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 5%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: #000000db;
+    border-bottom: 1px solid #06c33f;
+
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #32e03b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+}
+
+/* Navegação */
+
+.main-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-list li {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.main-list a {
+    display: block;
+    padding: 10px;
+}
+
+.main-list li:hover {
+    background-color: white;
+    color: #000000;
+}
+
+.main-list li:hover a {
+    text-decoration: underline overline;
+    text-decoration-color: #06c33f;
+}
+
+
+/* ==============================
+   MAIN
+============================== */
+
+.main {
+    padding: 0 5%;
+}
+
+
+/* ==============================
+   BOAS-VINDAS
+============================== */
+
+.welcome {
+    margin: 40px auto 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 35px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    border: 1px solid rgba(6, 195, 63, 0.5);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.welcome__content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.welcome__content h2 {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.welcome__content p {
+    color: #d1fae5;
+    font-size: 17px;
+}
+
+.welcome__content strong {
+    color: #32e03b;
+}
+
+/* Estatísticas */
+
+.welcome__stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat {
+    min-width: 140px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    background: rgba(6, 195, 63, 0.12);
+
+    border: 1px solid rgba(6, 195, 63, 0.5);
+    border-radius: 18px;
+}
+
+.stat span {
+    color: #d1fae5;
+    text-align: center;
+    font-size: 14px;
+}
+
+.stat strong {
+    color: #32e03b;
+    font-size: 30px;
+}
+
+
+/* ==============================
+   SEÇÕES
+============================== */
+
+.section {
+    padding: 50px 3%;
+}
+
+.section__header {
+    max-width: 750px;
+
+    margin: 0 auto 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    text-align: center;
+}
+
+.main__title {
+    font-size: 40px;
+    line-height: 1.1;
+
+    text-align: center;
+
+    width: 750px;
+    max-width: 100%;
+
+    margin: 0 auto;
+}
+
+.section__title {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.section__title strong,
+.section__title span {
+    color: #32e03b;
+}
+
+.section__subtitle {
+    max-width: 650px;
+
+    font-size: 17px;
+    line-height: 1.6;
+
+    color: #12432a;
+}
+
+
+/* ==============================
+   DESAFIO
+============================== */
+
+.challenge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 50px;
+
+    padding: 45px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    border: 2px solid #06c33f;
+    border-radius: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    overflow: hidden;
+}
+
+.challenge__image {
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+}
+
+.challenge__image img {
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+
+    object-fit: contain;
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.challenge__content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 25px;
+}
+
+.challenge__label {
+    padding: 10px 18px;
+
+    background: rgba(6, 195, 63, 0.15);
+
+    border: 1px solid #06c33f;
+    border-radius: 30px;
+
+    color: #32e03b;
+    font-weight: 700;
+}
+
+.challenge__title {
+    font-size: 45px;
+    line-height: 1.2;
+
+    color: #32e03b;
+}
+
+.challenge__text {
+    font-size: 17px;
+    line-height: 1.7;
+
+    color: #d1fae5;
+}
+
+
+/* ==============================
+   BOTÕES
+============================== */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 22px;
+
+    border-radius: 12px;
+    border: 2px solid #06c33f;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.button--secondary {
+    background: white;
+    color: #168b35;
+}
+
+.button--primary {
+    background: #06c33f;
+    color: white;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.button--primary:hover {
+    background: #158b35;
+}
+
+.button--secondary:hover {
+    background: #06c33f;
+    color: white;
+}
+
+
+/* ==============================
+   QUESTIONÁRIO
+============================== */
+
+.quiz__card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    border: 2px solid rgba(6, 195, 63, 0.5);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.quiz__content {
+    max-width: 700px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 25px;
+
+    text-align: center;
+}
+
+.quiz__content h2 {
+    font-size: 32px;
+    line-height: 1.2;
+
+    color: #32e03b;
+}
+
+.quiz__content p {
+    font-size: 17px;
+    line-height: 1.7;
+
+    color: #d1fae5;
+}
+
+
+/* ==============================
+   DIÁRIO
+============================== */
+
+.cards-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    padding: 0 5%;
+
+    gap: 30px;
+}
+
+.card {
+    width: 300px;
+    height: 430px;
+
+    overflow: hidden;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    border: 1px solid rgba(6, 195, 63, 0.4);
+    border-radius: 20px;
+
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+
+    transition: 0.3s;
+
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Links do card */
+
+.card__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Imagem */
+
+.card__img {
+    width: 100%;
+    height: 250px;
+
+    padding: 25px;
+
+    object-fit: contain;
+}
+
+/* Texto */
+
+.card__text {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 30px 15px;
+
+    border-top: 2px solid #06c33f;
+}
+
+.card__title {
+    padding: 0 15px;
+
+    text-align: center;
+
+    font-size: 20px;
+    line-height: 1.3;
+
+    color: #32e03b;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+.card__subtitle {
+    padding: 0 15px;
+
+    text-align: center;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #e2e8f0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+/* Hover */
+
+.card:hover {
+    transform: translateY(-8px);
+
+    border-color: #06c33f;
+
+    box-shadow: 0px 5px 20px rgba(6, 195, 63, 0.3);
+}
+
+
+/* ==============================
+   CRIAR CARD
+============================== */
+
+.card--create,
+.card--creat {
+    border: 2px solid rgba(6, 195, 63, 0.5);
+}
+
+.card__link1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: url(../img/plus.svg) no-repeat center;
+    background-size: 200px 200px;
+}
+
+.card__link1 span {
+    margin-top: 240px;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    text-align: center;
+
+    padding: 0 20px;
+}
+
+.card--create:hover,
+.card--creat:hover {
+    transform: translateY(-8px);
+
+    border-color: #06c33f;
+
+    box-shadow: 0px 5px 20px rgba(6, 195, 63, 0.3);
+}
+
+
+/* ==============================
+   MENSAGEM VAZIA
+============================== */
+
+.empty__message {
+    width: 100%;
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #d1fae5;
+}
+
+
+/* ==============================
+   ANIMAÇÕES
+============================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* ==============================
+   FORMULÁRIOS
+============================== */
+
+.creat-form {
+    padding: 0 5%;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 50px;
+}
+
+.form__card {
+    width: 40%;
+    padding: 0 20px 20px;
+
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+
+    background: rgba(30, 41, 59, 0.4);
+
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form__inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+    width: 100%;
+}
+
+.form__inputs label {
+    width: 80%;
+}
+
+.form__input {
+    background: #0F172A;
+    border-radius: 10px;
+
+    padding: 10px;
+    height: 30px;
+
+    color: #F8FAFC;
+    font: inherit;
+
+    border: none;
+    width: 94%;
+}
+
+.form__card label {
+    width: 80%;
+}
+
+.form__text {
+    background: #0F172A;
+    border-radius: 10px;
+
+    padding: 10px;
+
+    color: #F8FAFC;
+    font: inherit;
+
+    border: none;
+    width: 94%;
+}
+
+.form__button {
+    border: 1px solid rgba(14, 165, 233, 1);
+
+    background: #0F172A;
+    border-radius: 10px;
+
+    color: rgba(14, 165, 233, 1);
+
+    padding: 10px;
+
+    font: inherit;
+    width: 200px;
+    height: 50px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form__button:hover {
+    color: #F8FAFC;
+    background: rgba(14, 165, 233, 1);
+}
+
+
+/* ==============================
+   CONTEÚDO DE CARDS
+============================== */
+
+.main__block {
+    background: rgba(30, 41, 59, 0.4);
+
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+
+    padding: 30px 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main__subtitle {
+    text-align: center;
+
+    margin-bottom: 50px;
+
+    line-height: 1.1;
+}
+
+.main__text {
+    line-height: 30px;
+
+    margin-bottom: 40px;
+
+    white-space: pre-wrap;
+
+    align-self: flex-start;
+}
+
+
+/* ==============================
+   LINKS E BOTÕES
+============================== */
+
+.main__link,
+.del__card {
+    --geral: 1px solid rgba(14, 165, 233, 1);
+    --cor: rgba(14, 165, 233, 1);
+
+    display: block;
+
+    border: var(--geral);
+
+    background: #0F172A;
+
+    border-radius: 10px;
+
+    color: var(--cor);
+
+    padding: 15px 10px;
+
+    font: inherit;
+
+    width: 200px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.del__card {
+    --geral: 1px solid rgba(239, 68, 68, 1);
+    --cor: rgba(239, 68, 68, 1);
+}
+
+.main__link:hover,
+.del__card:hover {
+    color: #F8FAFC;
+    background: var(--cor);
+}
+
+
+/* ==============================
+   LOGOUT
+============================== */
+
+.logout {
+    margin: 30px 0;
+
+    position: relative;
+
+    align-self: flex-start;
+}
+
+
+/* ==============================
+   LOGIN
+============================== */
+
+.main-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login {
+    width: 30%;
+    min-width: 320px;
+
+    padding: 50px 30px;
+
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+
+    background: rgba(30, 41, 59, 0.4);
+
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login label {
+    width: 60%;
+}
+
+.reg__link {
+    height: fit-content;
+
+    text-align: center;
+
+    padding: 15px 0;
+}
+
+.error {
+    font-size: 10px;
+    color: #fff;
+}
+
+.login__link:hover {
+    color: rgba(14, 165, 233, 1);
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    padding: 40px 5%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #0F172A;
+    border-top: 1px solid #00C853;
+}
+
+.footer__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+}
+
+.footer__content p {
+    margin: 0;
+}
+
+.footer__content .logo {
+    justify-content: center;
+}
+
+/* LOGOUT À ESQUERDA */
+
+.logout {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .footer {
+        min-height: 300px;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .logout {
+        position: static;
+        transform: none;
+    }
+}
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome__stats {
+        width: 100%;
+    }
+
+    .stat {
+        flex: 1;
+    }
+
+    .challenge {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .challenge__content {
+        align-items: center;
+    }
+
+    .challenge__image img {
+        height: 300px;
+    }
+
+    .form__card {
+        width: 70%;
+    }
+
+    .main__block {
+        padding: 30px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 20px;
+    }
+
+    .main-list {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome__content h2 {
+        font-size: 25px;
+    }
+
+    .welcome__stats {
+        flex-wrap: wrap;
+    }
+
+    .stat {
+        min-width: 120px;
+    }
+
+    .main__title {
+        font-size: 30px;
+    }
+
+    .section__title {
+        font-size: 28px;
+    }
+
+    .section__subtitle {
+        font-size: 15px;
+    }
+
+    .challenge {
+        padding: 25px;
+    }
+
+    .challenge__image img {
+        height: 250px;
+    }
+
+    .challenge__title {
+        font-size: 35px;
+    }
+
+    .challenge__text {
+        font-size: 16px;
+    }
+
+    .quiz__card {
+        padding: 30px 20px;
+    }
+
+    .quiz__content h2 {
+        font-size: 26px;
+    }
+
+    .cards-list {
+        padding: 0;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .form__card,
+    .login {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .main__block {
+        padding: 25px 15px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .header {
+        padding: 15px 3%;
+    }
+
+    .main-list {
+        gap: 5px;
+    }
+
+    .main-list a {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .welcome__stats {
+        flex-direction: column;
+    }
+
+    .stat {
+        width: 100%;
+    }
+
+    .challenge__image img {
+        height: 200px;
+    }
+
+    .challenge__title {
+        font-size: 28px;
+    }
+
+    .section {
+        padding: 35px 2%;
+    }
+
+}
+
+/* ==============================
+   HISTÓRICO DE QUESTIONÁRIOS
+============================== */
+
+.quiz-history {
+    margin-top: 35px;
+    padding: 35px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    border: 2px solid rgba(6, 195, 63, 0.5);
+    border-radius: 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Cabeçalho */
+
+.quiz-history__header {
+    margin-bottom: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-history__header h3 {
+    color: #F8FAFC;
+
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.quiz-history__header p {
+    color: #d1fae5;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Lista de questionários */
+
+.quiz-history__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+/* Card individual */
+
+.quiz-history__card {
+    padding: 22px;
+
+    background: rgba(6, 195, 63, 0.08);
+
+    border: 1px solid rgba(6, 195, 63, 0.4);
+    border-left: 4px solid #06c33f;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    transition: 0.3s;
+}
+
+.quiz-history__card:hover {
+    transform: translateY(-5px);
+
+    background: rgba(6, 195, 63, 0.13);
+
+    border-color: #06c33f;
+
+    box-shadow: 0 5px 18px rgba(6, 195, 63, 0.15);
+}
+
+/* Tema e pontuação */
+
+.quiz-history__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.quiz-history__theme {
+    color: #32e03b;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.quiz-history__score {
+    padding: 8px 12px;
+
+    background: rgba(6, 195, 63, 0.15);
+
+    border: 1px solid rgba(6, 195, 63, 0.5);
+    border-radius: 10px;
+
+    color: #32e03b;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+/* Feedback */
+
+.quiz-history__feedback {
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(6, 195, 63, 0.3);
+}
+
+.quiz-history__feedback span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #32e03b;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.quiz-history__feedback p {
+    color: #d1fae5;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Histórico vazio */
+
+.quiz-history__empty {
+    grid-column: 1 / -1;
+
+    padding: 30px;
+
+    background: rgba(6, 195, 63, 0.08);
+
+    border: 1px dashed rgba(6, 195, 63, 0.5);
+    border-radius: 15px;
+
+    color: #d1fae5;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 700px) {
+
+    .quiz-history {
+        padding: 25px 20px;
+    }
+
+    .quiz-history__header h3 {
+        font-size: 23px;
+    }
+
+    .quiz-history__list {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-history__card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .quiz-history {
+        padding: 20px 15px;
+    }
+
+    .quiz-history__header h3 {
+        font-size: 21px;
+    }
+
+    .quiz-history__theme {
+        font-size: 16px;
+    }
+
+    .quiz-history__score {
+        padding: 7px 9px;
+        font-size: 13px;
+    }
+
+}
+
+/* ==============================
+   CORES DAS NOTAS
+============================== */
+
+/* Nota baixa */
+
+.quiz-history__score--low {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+/* Nota intermediária */
+
+.quiz-history__score--medium {
+    background: rgba(234, 179, 8, 0.15);
+    border-color: #eab308;
+    color: #facc15;
+}
+
+/* Nota alta */
+
+.quiz-history__score--high {
+    background: rgba(6, 195, 63, 0.15);
+    border-color: #06c33f;
+    color: #32e03b;
+}
